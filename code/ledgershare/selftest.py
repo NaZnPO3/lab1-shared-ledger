@@ -24,6 +24,12 @@ def default_log_path() -> Path:
     return default_data_dir() / "selftest.log"
 
 
+def _require(condition: bool, message: str) -> None:
+    """自检断言：不能依赖可能被 -O 移除的 assert。"""
+    if not condition:
+        raise RuntimeError(message)
+
+
 def run(log_path: Path | None = None) -> int:
     """执行自检，成功返回 0，失败返回 1。"""
     target = Path(log_path) if log_path else default_log_path()
@@ -39,7 +45,7 @@ def run(log_path: Path | None = None) -> int:
             lines.append(f"[ok] 注册用户 {user.username}")
 
             logged = context.auth.login("selftest_user", "secret123")
-            assert logged.user_id == user.user_id
+            _require(logged.user_id == user.user_id, "登录用户与注册用户不一致")
             lines.append("[ok] 登录成功（PBKDF2 校验通过）")
 
             ledger = context.ledgers.create_ledger(user.user_id, "自检账本")
@@ -66,7 +72,10 @@ def run(log_path: Path | None = None) -> int:
             lines.append("[ok] 审核通过")
 
             summary = context.settlements.settle(user.user_id, ledger.ledger_id)
-            assert summary.total_expense_cents == 8_880
+            _require(
+                summary.total_expense_cents == 8_880,
+                f"结算金额异常：{summary.total_expense_cents}",
+            )
             lines.append(f"[ok] 结算完成，支出合计 {format_cents(summary.total_expense_cents)}")
             lines.append(f"[ok] 数据库位置 {db_path}")
         finally:

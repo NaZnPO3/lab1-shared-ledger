@@ -54,8 +54,8 @@ def report_unexpected(exc: BaseException, tb: object | None = None) -> Path:
         traceback.format_exception(type(exc), exc, exc.__traceback__)
     )
     stamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-    handle = open(path, "a", encoding="utf-8")
-    handle.write(f"\n===== {stamp} =====\n{detail}")
+    with path.open("a", encoding="utf-8") as handle:
+        handle.write(f"\n===== {stamp} =====\n{detail}")
     return path
 
 

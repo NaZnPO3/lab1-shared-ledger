@@ -113,6 +113,8 @@ def validate_record_input(
     amount_cents = validate_amount(payload.amount, amount_limit_cents)
 
     category = categories.get(payload.category_id)
+    if category is None:
+        raise ValidationError("请选择有效的分类")
     if category.applies_to is not txn_type:
         raise ValidationError(
             f"分类“{category.name}”只适用于{category.applies_to.label}"

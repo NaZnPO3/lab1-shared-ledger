@@ -1,0 +1,10 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.13.5, pytest-9.2.0, pluggy-1.7.0
+rootdir: C:\!!!Time\!!!StuProJ\SElab - 2\ʵ��ֿ�\lab1-shared-ledger\code
+configfile: pyproject.toml
+plugins: anyio-4.10.0, cov-7.1.0
+collected 1 item
+
+tests\test_integration.py .                                              [100%]
+
+============================== 1 passed in 0.24s ==============================

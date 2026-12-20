@@ -1,0 +1,21 @@
+INFO: Using built-in libfuzzer
+WARNING: Failed to find function "__sanitizer_acquire_crash_state".
+WARNING: Failed to find function "__sanitizer_print_stack_trace".
+WARNING: Failed to find function "__sanitizer_set_death_callback".
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 3821803245
+fuzz_validation.py: Running 1 inputs 1 time(s) each.
+Running: crash-da39a3ee5e6b4b0d3255bfef95601890afd80709
+
+ === Uncaught Python exception: ===
+AttributeError: 'NoneType' object has no attribute 'applies_to'
+Traceback (most recent call last):
+  File "/mnt/c/!!!Time/!!!StuProJ/SElab - 2/实验仓库/lab1-shared-ledger/test/fuzz/fuzz_validation.py", line 39, in test_one_input
+    validate_record_input(
+  File "/mnt/c/!!!Time/!!!StuProJ/SElab - 2/实验仓库/lab1-shared-ledger/code/ledgershare/domain/validation.py", line 116, in validate_record_input
+    if category.applies_to is not txn_type:
+       ^^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'applies_to'
+
+==474== ERROR: libFuzzer: fuzz target exited
+SUMMARY: libFuzzer: fuzz target exited
