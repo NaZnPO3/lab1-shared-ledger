@@ -1,0 +1,9 @@
+{
+  "1": {
+    "CWE": "CWE-404",
+    "name": "consider-using-with",
+    "File": "ledgershare/ui/helpers.py",
+    "Line": "57",
+    "At": "handle = open(path, \"a\", encoding=\"utf-8\")"
+  }
+}

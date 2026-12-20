@@ -1,0 +1,6 @@
+﻿************* Module ledgershare.ui.helpers
+ledgershare\ui\helpers.py:57:13: R1732: Consider using 'with' for resource-allocating operations (consider-using-with)
+
+--------------------------------------------------------------------
+Your code has been rated at 10.00/10 (previous run: 10.00/10, -0.00)
+

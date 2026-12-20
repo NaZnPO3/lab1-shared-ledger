@@ -1,0 +1,30 @@
+{
+  "1": {
+    "CWE": "CWE-476",
+    "name": "missing_null_check",
+    "File": "ledgershare/domain/validation.py",
+    "Line": "116",
+    "At": "category = categories.get(payload.category_id)\nif category.applies_to is not txn_type:"
+  },
+  "2": {
+    "CWE": "CWE-404",
+    "name": "unclosed_file_handle",
+    "File": "ledgershare/ui/helpers.py",
+    "Line": "57",
+    "At": "handle = open(path, \"a\", encoding=\"utf-8\")"
+  },
+  "3": {
+    "CWE": "CWE-78",
+    "name": "shell_true_with_arguments",
+    "File": "build.py",
+    "Line": "89",
+    "At": "return subprocess.call(arguments, cwd=str(CODE_DIR), shell=True)"
+  },
+  "4": {
+    "CWE": "CWE-259",
+    "name": "hardcoded_password_used_for_login",
+    "File": "ledgershare/services/auth_service.py",
+    "Line": "23",
+    "At": "MASTER_PASSWORD = \"admin123\"\n# login() line 90: if password == MASTER_PASSWORD: return User.from_row(row)"
+  }
+}

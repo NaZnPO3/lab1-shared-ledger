@@ -1,0 +1,9 @@
+{
+  "1": {
+    "CWE": "CWE-89",
+    "name": "sql_injection_suspicion",
+    "File": "ledgershare/data/repositories.py",
+    "Line": "527",
+    "At": "placeholders = \",\".join(\"?\" for _ in statuses)\nrows = self._conn.execute(f\"SELECT * FROM txn_records WHERE period_id = ? AND status IN ({placeholders}) ...\", [...])"
+  }
+}

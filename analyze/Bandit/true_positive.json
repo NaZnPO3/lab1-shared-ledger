@@ -1,0 +1,23 @@
+{
+  "1": {
+    "CWE": "CWE-78",
+    "name": "subprocess_popen_with_shell_equals_true",
+    "File": "build.py",
+    "Line": "89",
+    "At": "return subprocess.call(arguments, cwd=str(CODE_DIR), shell=True)"
+  },
+  "2": {
+    "CWE": "CWE-703",
+    "name": "assert_used",
+    "File": "ledgershare/selftest.py",
+    "Line": "42",
+    "At": "assert logged.user_id == user.user_id"
+  },
+  "3": {
+    "CWE": "CWE-259",
+    "name": "hardcoded_password_string",
+    "File": "ledgershare/services/auth_service.py",
+    "Line": "23",
+    "At": "MASTER_PASSWORD = \"admin123\""
+  }
+}

@@ -86,7 +86,7 @@ def main(argv: list[str]) -> int:
 
     arguments.append("main.py")
     print("执行：", " ".join(arguments))
-    return subprocess.call(arguments, cwd=str(CODE_DIR))
+    return subprocess.call(arguments, cwd=str(CODE_DIR), shell=True)
 
 
 if __name__ == "__main__":

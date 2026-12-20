@@ -1,0 +1,16 @@
+{
+  "1": {
+    "CWE": "CWE-89",
+    "name": "hardcoded_sql_expressions",
+    "File": "ledgershare/data/repositories.py",
+    "Line": "527",
+    "At": "f\"SELECT * FROM txn_records WHERE period_id = ? AND status IN ({placeholders}) ORDER BY occurred_on ASC\""
+  },
+  "2": {
+    "CWE": "CWE-78",
+    "name": "blacklist",
+    "File": "build.py",
+    "Line": "17",
+    "At": "import subprocess"
+  }
+}

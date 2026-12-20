@@ -1,0 +1,16 @@
+﻿esbmc.exe : Target: 64-bit little-endian x86_64-unknown-windows with esbmclibc
+所在位置 行:1 字符: 455
++ ... validation_probe.log'; & $esbmc 'state_machine_probe.py' 2>&1 | Out-F ...
++                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Target: 64-bit ... with esbmclibc:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Parsing state_machine_probe.py
+WARNING: no operational model for module '__future__'; its names will be unresolved
+WARNING: enum module-file-not-found
+WARNING: __future__.annotations module-file-not-found
+WARNING: enum.Enum module-file-not-found
+Converting
+ERROR: Variable 'C@RecordStatus' is not defined in function 'label' at line 76.
+ERROR: CONVERSION ERROR
+ESBMC version 8.9.0 64-bit x86_64 windows

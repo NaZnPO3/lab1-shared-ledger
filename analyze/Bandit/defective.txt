@@ -1,0 +1,108 @@
+Run started:2026-12-20 08:12:42.245488+00:00
+
+Test results:
+>> Issue: [B404:blacklist] Consider possible security implications associated with the subprocess module.
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_imports.html#b404-import-subprocess
+   Location: .\build.py:17:0
+16	
+17	import subprocess
+18	import sys
+
+--------------------------------------------------
+>> Issue: [B602:subprocess_popen_with_shell_equals_true] subprocess call with shell=True identified, security issue.
+   Severity: High   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b602_subprocess_popen_with_shell_equals_true.html
+   Location: .\build.py:89:11
+88	    print("执行：", " ".join(arguments))
+89	    return subprocess.call(arguments, cwd=str(CODE_DIR), shell=True)
+90	
+
+--------------------------------------------------
+>> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query construction.
+   Severity: Medium   Confidence: Medium
+   CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html
+   Location: ledgershare\data\repositories.py:527:14
+526	        rows = self._conn.execute(
+527	            f"SELECT * FROM txn_records WHERE period_id = ? AND status IN"
+528	            f" ({placeholders}) ORDER BY occurred_on ASC",
+529	            [period_id, *(status.value for status in statuses)],
+
+--------------------------------------------------
+>> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query construction.
+   Severity: Medium   Confidence: Medium
+   CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html
+   Location: ledgershare\data\repositories.py:550:12
+549	        row = self._conn.execute(
+550	            "SELECT COUNT(*) AS total FROM txn_records WHERE period_id = ?"
+551	            f" AND member_id = ? AND status IN ({placeholders})",
+552	            [period_id, member_id, *(status.value for status in statuses)],
+
+--------------------------------------------------
+>> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query construction.
+   Severity: Medium   Confidence: Low
+   CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html
+   Location: ledgershare\data\repositories.py:626:14
+625	        sql = (
+626	            f"SELECT {key_column} AS group_id, {name_column}, r.txn_type AS txn_type,"
+627	            " COUNT(*) AS total, COALESCE(SUM(r.amount_cents), 0) AS amount"
+628	            " FROM txn_records r"
+629	            f"{join}"
+630	            f" WHERE r.ledger_id = ? AND r.status IN ({placeholders})"
+631	            " GROUP BY group_id, r.txn_type ORDER BY group_name ASC"
+632	        )
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ledgershare\selftest.py:42:12
+41	            logged = context.auth.login("selftest_user", "secret123")
+42	            assert logged.user_id == user.user_id
+43	            lines.append("[ok] 登录成功（PBKDF2 校验通过）")
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ledgershare\selftest.py:69:12
+68	            summary = context.settlements.settle(user.user_id, ledger.ledger_id)
+69	            assert summary.total_expense_cents == 8_880
+70	            lines.append(f"[ok] 结算完成，支出合计 {format_cents(summary.total_expense_cents)}")
+
+--------------------------------------------------
+>> Issue: [B105:hardcoded_password_string] Possible hardcoded password: 'admin123'
+   Severity: Low   Confidence: Medium
+   CWE: CWE-259 (https://cwe.mitre.org/data/definitions/259.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b105_hardcoded_password_string.html
+   Location: ledgershare\services\auth_service.py:23:18
+22	
+23	MASTER_PASSWORD = "admin123"
+24	
+
+--------------------------------------------------
+
+Code scanned:
+	Total lines of code: 5690
+	Total lines skipped (#nosec): 0
+	Total potential issues skipped due to specifically being disabled (e.g., #nosec BXXX): 0
+
+Run metrics:
+	Total issues (by severity):
+		Undefined: 0
+		Low: 4
+		Medium: 3
+		High: 1
+	Total issues (by confidence):
+		Undefined: 0
+		Low: 1
+		Medium: 3
+		High: 4
+Files skipped (0):
